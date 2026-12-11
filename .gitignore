@@ -1,0 +1,22 @@
+sandbox/
+build/
+dist/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+*.zip
+*.7z
+*.big
+*.bin
+*.dmp
+*.etl
+research/private/
+__pycache__/
+*.pyc
+dist-dev/
+# Local working notes: kept on disk, not published.
+/docs/archive/TEST_REQUESTS.md
+/docs/CLEANUP_LOG.md
+/profiles/owner-ini-backup/
