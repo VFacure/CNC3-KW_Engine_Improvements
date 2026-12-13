@@ -132,6 +132,19 @@ def gen(key):
     mp = img.read(g['RS_MP_FN'], 6); assert mp[:2] == b'\x8b\x81' and int.from_bytes(mp[2:], 'little') == g['RS_GAME_MODE_OFF']
     L.append('/* Plugins: logic-tick hook (GameLogic::update) */')
     d('TICK_AT', g['TICK_AT']); assert img.read(g['TICK_AT'], 9) == bytes([0x55, 0x8B, 0xEC, 0x81, 0xEC, 0x74, 0x02, 0x00, 0x00])
+    if key == 'tw19':   # Tiberium Wars only: the frame-limiter timer and the single-player late-game features
+        L.append("/* Profiler timers: the frame limiter's Sleep(0) wait loop (push 0; call [Sleep]; ... jb), Tiberium Wars only */")
+        d('FL_SITE', 0x62EF35)
+        L.append("/* Single-player gate (spgate.c): TheRecorder, its mode field, the playback-start store and the phase driver's test */")
+        d('SP_RECORDER', 0xC11180); d('SP_REC_MODE_OFF', 0x18); d('SP_PLAY_SET', 0x6363D2); d('SP_PLAY_TEST', 0x62EAD8)
+        L.append('/* RelationCache (relcache.c): Player::getRelationship(Team), Player::getRelationship(Player), Team -> controlling player */')
+        d('RC2_FN', 0x5762E9); d('RC2_PLAYER_FN', 0x57221A); d('RC2_OWNER_FN', 0x56A305)
+        L.append("/* AISpecialPowerThrottle: AISpecialPowerUpdate::update, its evaluation path's sleep tail and the shared epilogue */")
+        d('AIT_FN', 0x6B7A4F); d('AIT_FN_LEN', 0x15F); d('AIT_FN_SHA', f'"{sha(img, 0x6B7A4F, 0x15F)}"')
+        d('AIT_SITE', 0x6B7B73); d('AIT_RET', 0x6B7BA9)
+        L.append('/* AIBuffScanShare: AISpecialPowerAoEBuff vtable (slot 11 = its evaluator), the evaluator, Object -> controlling player */')
+        d('ABS_VTBL', 0xAB9D10); d('ABS_FN', 0x7D1AB4); d('ABS_FN_LEN', 0x16A); d('ABS_FN_SHA', f'"{sha(img, 0x7D1AB4, 0x16A)}"')
+        d('ABS_PLAYER_FN', 0x6A00A6)
     L.append('/* Lua 4.0.1 C API and the script-engine init (scriptapi.c): address and first 16 bytes */')
     L.append('#define TWE_S_LUA_SITES \\')
     rows = [f'    {{ "{n}", 0x{a:X}, {arr(img.read(a, 16))} }}' for n, a in zip(LUA, g['LUA'])]
