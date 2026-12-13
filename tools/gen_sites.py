@@ -1,6 +1,8 @@
 """Writes the per-game site headers of the shared TWEngine source:
     ..\\CNC3-TW_Engine_Improvements\\src\\sites_tw19.h   (TW 1.9, cnc3game.dat)
     ..\\CNC3-TW_Engine_Improvements\\src\\sites_kw12.h   (KW 1.2, cnc3ep1.dat)
+    ..\\CNC3-TW_Engine_Improvements\\src\\sites_kw13.h   (KW 1.3, the 2025 update; image sandbox\\exe13\\cnc3ep1.dat)
+A game whose engine image is missing (a 2025 update not copied into its sandbox) is skipped with a note.
 Addresses come from the table below (KW ones re-derived with tools/port.py, see docs/KW_SITES.md); every
 byte gate (SHA-256 of a replaced range, exact bytes of a patched site, first 16 bytes of each Lua API
 function) is computed here from the engine images, so the headers always describe the real images.
@@ -74,10 +76,117 @@ GAMES = {
         PH_DESTROY_FN=0x9526D4, PH_T_MGR_CTOR=0x953407, PH_T_DATA_CTOR=0x94DCCA, PH_T_MARK_DIRTY=0x94DEC9, PH_T_MGR_UPDATE=0x953495,
         PH_T_ALLOC_PTR=0xBD7714, PH_T_FREE_PTR=0xBD7704,
         PF_PUSHUP=0x951387, PF_ADJUST=0x9513D0, PF_PUSHHEAP=0x951484, PF_POPHEAP=0x9514B8, PF_CL_AT=0x951C3E, PF_AS_AT=0x95208E,
-        IG_FN=0x5B6C3C, IG_MGR_GLOBAL=0xC09AC4, IG_FIND_ORDER=0x59D37A,
+        IG_FN=0x5B6C3C, IG_MGR_GLOBAL=0xC09AC4, IG_FIND_ORDER=0x59D37A, IG_T_REMOVE_FN=0x7AF530,
         RC_FN=0x9B4B0C, RC_GETPU=0x70126C,
     ),
+    # Kane's Wrath 1.3 (the 2025 update) is a relink of 1.2's code by the same compiler: every 1.2 address ported
+    # with tools/port.py from the 1.2 image to the 1.3 one (unique masked matches; short functions confirmed by
+    # their callers, data by the references that hold them, the AoE-buff vtable by its RTTI name).
+    'kw13': dict(
+        title="Kane's Wrath 1.3 (cnc3ep1.dat, the 2025 update)",
+        img='kw13',
+        GAME_LOGIC=0xBF7F98,
+        LOGIC_FRAME_OFF=0x38,
+        RL_LOCK_FN=0x42AAB8,
+        RL_UNLOCK_FN=0x430721,
+        RL_WAIT_CALL=0x42AAC3,
+        RL_RELEASE_CALL=0x43075F,
+        RL_HANDLE=0xBE0FD4,
+        RL_COUNTER=0xBE1F34,
+        RL_OWNER=0xBE1F30,
+        RL_CS=0xBE0FBC,
+        PS_SCAN_AT=0x61E87A,
+        PS_CALL_AT=0x626096,
+        PS_STORAGE_FN=0x61E7E7,
+        PS_FILL_FN=0x612443,
+        PS_VB_LOCK=0x418C6D,
+        PS_VB_UNLOCK=0x413CF8,
+        PS_DRAW_HELPER=0x948492,
+        PS_GLOBAL=0xBFD810,
+        PQ_CELL_FN=0x969258,
+        PQ_GEOM_OFF=0xB4,
+        PQ_OBJ_VTBL=0xA93D28,
+        PQ_DIST_TAB=0xBC5F48,
+        PQ_FILTER_FN=0x966C2E,
+        PQ_PUSH_FN=0x968D77,
+        BF_ANY21=0x4B750B,
+        BF_NONZERO21=0x4B752E,
+        BF_AND21=0x4F9E19,
+        BF_CONTAINS21=0x637379,
+        BF_MATCH21=0x57811A,
+        BF_MATCHS=0x578161,
+        BF_SMALL_N=6,
+        CE_SCAN_AT=0x5A8D46,
+        CE_P_CTOR=0x4E25EB,
+        CE_P_DTOR=0x4E2624,
+        CE_FIRE=0x5A0918,
+        UP_LOOP_AT=0x55C0F8,
+        UP_LOOP_END=0x55C292,
+        UP_A_AT=0x55C15A,
+        UP_B_AT=0x55C21E,
+        RS_SITE=0x5C3C4D,
+        RS_RENDER_FPS=0xB7D4D0,
+        RS_LOGIC_FPS=0xB7D4CC,
+        RS_GAME_MODE_OFF=0x120,
+        RS_MP_FN=0x44E949,
+        TICK_AT=0x55BBEA,
+        LUA=[0x8CA549, 0x8CA55C, 0x8CA672, 0x8CA8DA, 0x8CA95B, 0x8CAABB, 0x8CAB32, 0x8CABC2, 0x8CAC13, 0x8CACA5, 0x8CAF6F, 0x8D2E81, 0x8CDC15, 0x5A9E28],
+        LUA_ENGINE_GLOBAL=0xBF9FE4,
+        OOM_MGR_GLOBAL=0xBDA908,
+        OOM_GAME_CB=0x402A40,
+        OOM_REG_AT=0x402B1E,
+        OOM_SET_AT=0x8BF417,
+        OOM_USE_AT=0x8C2C8D,
+        SET_FP_MODE=0x974A74,
+        SP_RECORDER=0xBFBF4C,
+        SP_PLAY_SET=0x5CBC16,
+        SP_PLAY_TEST=0x5C3BF1,
+        AIT_FN=0x64D9DA,
+        AIT_FN_LEN=0x17A,
+        AIT_SITE=0x64DB10,
+        AIT_RET=0x64DB4F,
+        ABS_VTBL=0xA9F5B0,
+        ABS_FN=0x7506F2,
+        ABS_PLAYER_FN=0x63564B,
+        PH_UPDATE_SITES=[0x96D1AA, 0x96D38A, 0x96D666, 0x96D80D, 0x96D9D6],
+        PH_INIT_FN=0x96CC1B,
+        PH_CLEAR_FN=0x96CC41,
+        PH_DESTROY_FN=0x96CF06,
+        PH_T_MGR_CTOR=0x96DC56,
+        PH_T_DATA_CTOR=0x9674EC,
+        PH_T_MARK_DIRTY=0x9676EB,
+        PH_T_MGR_UPDATE=0x96DCE4,
+        PH_T_ALLOC_PTR=0xBDA914,
+        PH_T_FREE_PTR=0xBDA904,
+        PF_PUSHUP=0x9694DF,
+        PF_ADJUST=0x969528,
+        PF_PUSHHEAP=0x9695DC,
+        PF_POPHEAP=0x969610,
+        PF_CL_AT=0x969D96,
+        PF_AS_AT=0x96A1E6,
+        IG_FN=0x52407B,
+        IG_MGR_GLOBAL=0xBF7F6C,
+        IG_FIND_ORDER=0x50AA67,
+        IG_T_REMOVE_FN=0x5FB18B,
+        RC_FN=0x79A243,
+        RC_GETPU=0x66E31D,
+    ),
 }
+
+# Engine images by table 'img': 'tw' / 'kw' are port.py's images (TW 1.9, KW 1.2); the 2025 updates live in each
+# project's sandbox (env TWENG_TW110 / TWENG_KW13 override).
+IMAGES = {
+    'kw13': os.environ.get('TWENG_KW13') or str(Path(port.ROOT) / 'sandbox' / 'exe13' / 'cnc3ep1.dat'),
+    'tw110': os.environ.get('TWENG_TW110') or str(Path(port.ROOT).parent / 'CNC3-TW_Engine_Improvements' / 'sandbox' / 'exe110' / 'cnc3game.dat'),
+}
+_extra = {}
+def image(name):
+    """(Img, file path) for a table's 'img'."""
+    if name == 'tw': return port.images()[0], port.TW_PATH
+    if name == 'kw': return port.images()[1], port.KW_PATH
+    if name not in _extra: _extra[name] = port.Img(IMAGES[name])
+    return _extra[name], IMAGES[name]
+def have_image(name): return name in ('tw', 'kw') or Path(IMAGES[name]).exists()
 
 # Fixed lengths (identical code shape in both games; checked below by the masked port).
 PS_SCAN_LEN, PQ_LOOP_OFF, PQ_LOOP_LEN, CE_SCAN_LEN, RS_SITE_LEN = 88, 0x13, 268, 0x61, 13
@@ -150,13 +259,13 @@ def late(g, img, d, L):
     d('ABS_UNIT_TEAM_OFF', img.u32(g['ABS_PLAYER_FN'] + 2), 'tests only: Object -> its team, read by the player getter')
 
 def gen(key):
-    g = GAMES[key]; tw, kw = port.images(); img = tw if g['img'] == 'tw' else kw
+    g = GAMES[key]; img, img_path = image(g['img'])
     L = [f'/* Engine sites for {g["title"]}.', '   Generated by ..\\CNC3-KW_Engine_Improvements\\tools\\gen_sites.py from the engine image; do not edit.',
          '   Included through game.h only. */', '#pragma once', '']
     def d(name, val, note=''):
         v = f'0x{val:X}u' if isinstance(val, int) else val
         L.append(f'#define TWE_S_{name} {v}' + (f'   /* {note} */' if note else ''))
-    raw = bytearray(open(port.TW_PATH if g['img'] == 'tw' else port.KW_PATH, 'rb').read())
+    raw = bytearray(open(img_path, 'rb').read())
     pe = int.from_bytes(raw[0x3c:0x40], 'little'); raw[pe + 22] &= 0xDF          # canonical: LAA bit cleared
     d('EXE_SHA', f'"{hashlib.sha256(raw).hexdigest()}"', 'SHA-256 of the executable with the LAA bit cleared')
     d('GAME_LOGIC', g['GAME_LOGIC'], 'TheGameLogic (GameLogic*)'); d('LOGIC_FRAME_OFF', g['LOGIC_FRAME_OFF'], 'GameLogic frame counter')
@@ -225,6 +334,7 @@ def gen(key):
         assert b[0x147:0x14C] == bytes.fromhex('3b5e087584') and b[0x175] == 0x5F and b[0xD0:0xD2] == bytes.fromhex('8b03')
         assert img.u32(f + 0x8F) == g['IG_MGR_GLOBAL'] and img.read(g['IG_FIND_ORDER'], 4) == bytes.fromhex('8d442404')
         for k in ('CALL_CANCEL', 'CALL_PUSH', 'CALL_FRONT', 'CALL_START_Q'): assert b[IG_OFF[k]] == 0xE8
+        d('IG_T_REMOVE_FN', g['IG_T_REMOVE_FN'], 'tests only: SpecialPowerGroupOrder::removeObject, thiscall')
     if 'RC_FN' in g:
         L.append('/* ResearchClock: the command bar upgrade-progress reader (KW only) */')
         f = g['RC_FN']; d('RC_FN', f); d('RC_LEN', RC_LEN); d('RC_SHA', f'"{sha(img, f, RC_LEN)}"')
@@ -236,6 +346,8 @@ def gen(key):
         for k in ('CALL_VIEW', 'CALL_LOCAL', 'CALL_OWNER', 'CALL_GETPU5', 'CALL_GETPU', 'CALL_PERCENT'): assert b[RC_OFF[k]] == 0xE8
         for k in ('CALL_GETPU5', 'CALL_GETPU'): assert f + RC_OFF[k] + 5 + int.from_bytes(b[RC_OFF[k] + 1:RC_OFF[k] + 5], 'little', signed=True) == g['RC_GETPU']
         assert img.read(g['RC_GETPU'], 5) == bytes.fromhex('e9b7ffffff')
+        assert img.read(f + 0x8D, 2) == bytes.fromhex('d80d')            # fmul dword [scale]
+        d('RC_T_PCT_SCALE', img.u32(f + 0x8F), 'tests only: the float the reader multiplies the percent by')
     L.append('/* Tests only: the engine routine that sets the x87 mode */')
     d('SET_FP_MODE', g['SET_FP_MODE']); d('SET_FP_MODE_HEAD', arr(img.read(g['SET_FP_MODE'], 6)))
     return '\n'.join(L) + '\n'
@@ -244,6 +356,7 @@ def gen(key):
 def main():
     check = '--check' in sys.argv; bad = 0
     for key in GAMES:
+        if not have_image(GAMES[key]['img']): print(f'skipped sites_{key}.h: no engine image {IMAGES[GAMES[key]["img"]]}'); continue
         text = gen(key); p = OUT / f'sites_{key}.h'
         if check:
             if not p.exists() or p.read_text(encoding='ascii') != text: print(f'DIFFERS {p}'); bad = 1
