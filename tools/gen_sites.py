@@ -39,6 +39,14 @@ GAMES = {
         LUA_ENGINE_GLOBAL=0xC0E0D4,
         OOM_MGR_GLOBAL=0xBDAB88, OOM_GAME_CB=0x4029B5, OOM_REG_AT=0x402A93, OOM_SET_AT=0x89D33F, OOM_USE_AT=0x8A0BB5,
         SET_FP_MODE=0x987F55,
+        FL_SITE=0x62EF35, RC2_FN=0x5762E9, RC2_PLAYER_FN=0x57221A, RC2_OWNER_FN=0x56A305,
+        SP_RECORDER=0xC11180, SP_PLAY_SET=0x6363D2, SP_PLAY_TEST=0x62EAD8,
+        AIT_FN=0x6B7A4F, AIT_FN_LEN=0x15F, AIT_SITE=0x6B7B73, AIT_RET=0x6B7BA9,
+        ABS_VTBL=0xAB9D10, ABS_FN=0x7D1AB4, ABS_PLAYER_FN=0x6A00A6,
+        PH_UPDATE_SITES=[0x98FCB0, 0x98FE90, 0x99016C, 0x990313, 0x9904DC], PH_INIT_FN=0x98F721, PH_CLEAR_FN=0x98F747,
+        PH_DESTROY_FN=0x98FA0C, PH_T_MGR_CTOR=0x99075C, PH_T_DATA_CTOR=0x98ACD1, PH_T_MARK_DIRTY=0x98AED0, PH_T_MGR_UPDATE=0x9907EA,
+        PH_T_ALLOC_PTR=0xBDAB94, PH_T_FREE_PTR=0xBDAB84,
+        PF_PUSHUP=0x98E5C2, PF_ADJUST=0x98E60B, PF_PUSHHEAP=0x98E6BF, PF_POPHEAP=0x98E6F3, PF_CL_AT=0x98EF93, PF_AS_AT=0x98F3E3,
     ),
     'kw12': dict(
         title="Kane's Wrath 1.2 (cnc3ep1.dat, DRM-free 2012 build)", img='kw',
@@ -59,6 +67,13 @@ GAMES = {
         LUA_ENGINE_GLOBAL=0xC0B2F4,
         OOM_MGR_GLOBAL=0xBD7708, OOM_GAME_CB=0x402A40, OOM_REG_AT=0x402B1E, OOM_SET_AT=0x8BEBEE, OOM_USE_AT=0x8C2464,
         SET_FP_MODE=0x94AF46,
+        SP_RECORDER=0xC0D25C, SP_PLAY_SET=0x65DE12, SP_PLAY_TEST=0x656036,
+        AIT_FN=0x6E0700, AIT_FN_LEN=0x17A, AIT_SITE=0x6E0836, AIT_RET=0x6E0875,
+        ABS_VTBL=0xAA67B0, ABS_FN=0x7FC780, ABS_PLAYER_FN=0x6C842B,
+        PH_UPDATE_SITES=[0x952978, 0x952B58, 0x952E34, 0x952FDB, 0x9531A4], PH_INIT_FN=0x9523CC, PH_CLEAR_FN=0x9523F2,
+        PH_DESTROY_FN=0x9526D4, PH_T_MGR_CTOR=0x953407, PH_T_DATA_CTOR=0x94DCCA, PH_T_MARK_DIRTY=0x94DEC9, PH_T_MGR_UPDATE=0x953495,
+        PH_T_ALLOC_PTR=0xBD7714, PH_T_FREE_PTR=0xBD7704,
+        PF_PUSHUP=0x951387, PF_ADJUST=0x9513D0, PF_PUSHHEAP=0x951484, PF_POPHEAP=0x9514B8, PF_CL_AT=0x951C3E, PF_AS_AT=0x95208E,
         IG_FN=0x5B6C3C, IG_MGR_GLOBAL=0xC09AC4, IG_FIND_ORDER=0x59D37A,
         RC_FN=0x9B4B0C, RC_GETPU=0x70126C,
     ),
@@ -82,6 +97,57 @@ IG_OFF = dict(ENTRY_AT=0xBA, BODY=0xCA, EMPTY=0x152, LOOP=0xD0, STEP_AT=0x140, C
 def sha(img, va, n): return hashlib.sha256(img.read(va, n)).hexdigest()
 def arr(b): return '{ ' + ','.join(f'0x{x:02x}' for x in b) + ' }'
 
+
+
+def rel_target(img, at):
+    return (at + 5 + int.from_bytes(img.read(at + 1, 4), 'little', signed=True)) & 0xFFFFFFFF
+
+
+def late(g, img, d, L):
+    """The late-game features (single player gate, BroadphasePairHash, PartitionQueryFast, AISpecialPowerThrottle,
+    AIBuffScanShare): the same code shape in both games, checked here; every byte gate comes from the image."""
+    L.append("/* Single-player gate (spgate.c): TheRecorder, its mode field, the playback-start store and the phase driver's test */")
+    d('SP_RECORDER', g['SP_RECORDER']); d('SP_REC_MODE_OFF', 0x18); d('SP_PLAY_SET', g['SP_PLAY_SET']); d('SP_PLAY_TEST', g['SP_PLAY_TEST'])
+    mp = img.read(g['RS_MP_FN'], 14); ps = img.read(g['SP_PLAY_SET'], 12); pt = img.read(g['SP_PLAY_TEST'], 13)
+    assert mp[6:] == bytes.fromhex('83f801740883f805')                                  # cmp eax,1; je; cmp eax,5
+    assert ps[0] == 0xA1 and img.u32(g['SP_PLAY_SET'] + 1) == g['SP_RECORDER'] and ps[5:] == bytes.fromhex('c7401801000000')
+    assert pt[0] == 0xA1 and img.u32(g['SP_PLAY_TEST'] + 1) == g['SP_RECORDER'] and pt[5:8] == bytes.fromhex('85c074') and pt[9:] == bytes.fromhex('83781801')
+    d('SP_MP_FN_BYTES', arr(mp)); d('SP_PLAY_SET_BYTES', arr(ps)); d('SP_PLAY_TEST_BYTES', arr(pt))
+    L.append('/* BroadphasePairHash (pairhash.c): the five bucket divisions of the broadphase update and the table helpers */')
+    sites = g['PH_UPDATE_SITES']
+    for a in sites: assert img.read(a, 9) == bytes.fromhex('33d2bf7b2b0000f7f7')
+    d('PH_UPDATE_SITES', '{ ' + ', '.join(f'0x{a:X}u' for a in sites) + ' }')
+    d('PH_INIT_FN', g['PH_INIT_FN'], 'thiscall(table): zero buckets, iterator and free list; returns table')
+    d('PH_CLEAR_FN', g['PH_CLEAR_FN'], 'thiscall(table): every entry to the free list')
+    d('PH_DESTROY_FN', g['PH_DESTROY_FN'], 'thiscall(table): free every chain and the free list')
+    fc = rel_target(img, g['PH_DESTROY_FN'] + 0xB); assert fc == rel_target(img, g['PH_DESTROY_FN'] + 0x21)
+    d('PH_FREE_CHAIN', fc, 'thiscall(table; head) ret 4: frees a chain')
+    assert img.read(fc, 8) == bytes.fromhex('8b44240485c07412')
+    d('PH_INIT_BYTES', arr(img.read(g['PH_INIT_FN'], 0x26))); d('PH_CLEAR_BYTES', arr(img.read(g['PH_CLEAR_FN'], 0x33)))
+    d('PH_DESTROY_BYTES', arr(img.read(g['PH_DESTROY_FN'], 0x29)))
+    L.append('/* Tests only (test_engine_pairhash.c): PartitionManager ctor and update, partition-data ctor, mark-dirty, engine new/delete */')
+    for k in ('PH_T_MGR_CTOR', 'PH_T_DATA_CTOR', 'PH_T_MARK_DIRTY', 'PH_T_MGR_UPDATE', 'PH_T_ALLOC_PTR', 'PH_T_FREE_PTR'): d(k, g[k])
+    assert img.read(g['PH_T_MARK_DIRTY'], 4) == bytes.fromhex('83791000')
+    L.append('/* PartitionQueryFast (partfast.c): the search queue heap routines and the two loop tops */')
+    for k in ('PF_PUSHUP', 'PF_ADJUST', 'PF_PUSHHEAP', 'PF_POPHEAP'): d(k, g[k])
+    d('PF_CL_AT', g['PF_CL_AT'], 'closest search, top of the per-object loop (esi = node, next at +0x14)'); d('PF_CL_NEXT', g['PF_CL_AT'] + 7)
+    d('PF_AS_AT', g['PF_AS_AT'], 'all-objects scan, top of its loop (esi = node, next at +0x0C)'); d('PF_AS_NEXT', g['PF_AS_AT'] + 5)
+    assert img.read(g['PF_CL_AT'], 7) == bytes.fromhex('d9450c51d91c24') and img.read(g['PF_AS_AT'], 5) == bytes.fromhex('8b4e048b01')
+    assert rel_target(img, g['PF_PUSHHEAP'] + 0x29) == g['PF_PUSHUP'] and rel_target(img, g['PF_POPHEAP'] + 0x32) == g['PF_ADJUST']
+    d('PF_PUSHUP_BYTES', arr(img.read(g['PF_PUSHUP'], 0x49))); d('PF_ADJUST_BYTES', arr(img.read(g['PF_ADJUST'], 0x7E)))
+    d('PF_PUSHHEAP_BYTES', arr(img.read(g['PF_PUSHHEAP'], 0x34))); d('PF_POPHEAP_BYTES', arr(img.read(g['PF_POPHEAP'], 0x3D)))
+    L.append("/* AISpecialPowerThrottle: AISpecialPowerUpdate::update, its evaluation path's sleep tail and the shared epilogue */")
+    f, n = g['AIT_FN'], g['AIT_FN_LEN']
+    d('AIT_FN', f); d('AIT_FN_LEN', n); d('AIT_FN_SHA', f'"{sha(img, f, n)}"'); d('AIT_SITE', g['AIT_SITE']); d('AIT_RET', g['AIT_RET'])
+    assert img.read(g['AIT_SITE'], 10)[:8] == bytes.fromhex('8b4e188b01ff5010') and img.read(g['AIT_SITE'] + 8, 1) == b'\xeb'
+    assert g['AIT_SITE'] + 10 + img.read(g['AIT_SITE'] + 9, 1)[0] == g['AIT_RET'] and img.read(g['AIT_RET'], 5) == bytes.fromhex('5f5e5bc9c3')
+    assert f + n == g['AIT_RET'] + 5
+    L.append('/* AIBuffScanShare: AISpecialPowerAoEBuff vtable (slot 11 = its evaluator), the evaluator, Object -> controlling player */')
+    d('ABS_VTBL', g['ABS_VTBL']); d('ABS_FN', g['ABS_FN']); d('ABS_FN_LEN', 0x16A); d('ABS_FN_SHA', f'"{sha(img, g["ABS_FN"], 0x16A)}"')
+    d('ABS_PLAYER_FN', g['ABS_PLAYER_FN'])
+    assert img.u32(g['ABS_VTBL'] + 11 * 4) == g['ABS_FN']
+    pb = img.read(g['ABS_PLAYER_FN'], 6); assert pb[:2] == b'\x8b\x89'
+    d('ABS_UNIT_TEAM_OFF', img.u32(g['ABS_PLAYER_FN'] + 2), 'tests only: Object -> its team, read by the player getter')
 
 def gen(key):
     g = GAMES[key]; tw, kw = port.images(); img = tw if g['img'] == 'tw' else kw
@@ -132,19 +198,13 @@ def gen(key):
     mp = img.read(g['RS_MP_FN'], 6); assert mp[:2] == b'\x8b\x81' and int.from_bytes(mp[2:], 'little') == g['RS_GAME_MODE_OFF']
     L.append('/* Plugins: logic-tick hook (GameLogic::update) */')
     d('TICK_AT', g['TICK_AT']); assert img.read(g['TICK_AT'], 9) == bytes([0x55, 0x8B, 0xEC, 0x81, 0xEC, 0x74, 0x02, 0x00, 0x00])
-    if key == 'tw19':   # Tiberium Wars only: the frame-limiter timer and the single-player late-game features
+    if 'FL_SITE' in g:   # Tiberium Wars only so far: the frame-limiter timer
         L.append("/* Profiler timers: the frame limiter's Sleep(0) wait loop (push 0; call [Sleep]; ... jb), Tiberium Wars only */")
-        d('FL_SITE', 0x62EF35)
-        L.append("/* Single-player gate (spgate.c): TheRecorder, its mode field, the playback-start store and the phase driver's test */")
-        d('SP_RECORDER', 0xC11180); d('SP_REC_MODE_OFF', 0x18); d('SP_PLAY_SET', 0x6363D2); d('SP_PLAY_TEST', 0x62EAD8)
+        d('FL_SITE', g['FL_SITE'])
+    if 'RC2_FN' in g:    # Tiberium Wars only so far: RelationCache
         L.append('/* RelationCache (relcache.c): Player::getRelationship(Team), Player::getRelationship(Player), Team -> controlling player */')
-        d('RC2_FN', 0x5762E9); d('RC2_PLAYER_FN', 0x57221A); d('RC2_OWNER_FN', 0x56A305)
-        L.append("/* AISpecialPowerThrottle: AISpecialPowerUpdate::update, its evaluation path's sleep tail and the shared epilogue */")
-        d('AIT_FN', 0x6B7A4F); d('AIT_FN_LEN', 0x15F); d('AIT_FN_SHA', f'"{sha(img, 0x6B7A4F, 0x15F)}"')
-        d('AIT_SITE', 0x6B7B73); d('AIT_RET', 0x6B7BA9)
-        L.append('/* AIBuffScanShare: AISpecialPowerAoEBuff vtable (slot 11 = its evaluator), the evaluator, Object -> controlling player */')
-        d('ABS_VTBL', 0xAB9D10); d('ABS_FN', 0x7D1AB4); d('ABS_FN_LEN', 0x16A); d('ABS_FN_SHA', f'"{sha(img, 0x7D1AB4, 0x16A)}"')
-        d('ABS_PLAYER_FN', 0x6A00A6)
+        d('RC2_FN', g['RC2_FN']); d('RC2_PLAYER_FN', g['RC2_PLAYER_FN']); d('RC2_OWNER_FN', g['RC2_OWNER_FN'])
+    late(g, img, d, L)
     L.append('/* Lua 4.0.1 C API and the script-engine init (scriptapi.c): address and first 16 bytes */')
     L.append('#define TWE_S_LUA_SITES \\')
     rows = [f'    {{ "{n}", 0x{a:X}, {arr(img.read(a, 16))} }}' for n, a in zip(LUA, g['LUA'])]
