@@ -1,16 +1,18 @@
-KWEngine 1.1.1 - engine improvements for Command & Conquer 3: Kane's Wrath 1.2
-==============================================================================
+KWEngine 1.2.0 - engine improvements for Command & Conquer 3: Kane's Wrath 1.2 and 1.3
+======================================================================================
 
 WHAT IT IS
 The Kane's Wrath edition of TWEngine: the same improvements, re-derived for the Kane's Wrath
-executable. A small d3d9.dll placed beside the game executable (RetailExe\1.2\cnc3ep1.dat).
+executable. A small d3d9.dll placed beside the game executable (RetailExe\1.2\cnc3ep1.dat, and
+RetailExe\1.3\cnc3ep1.dat for the 2025 update).
 When the game starts it applies improvements in memory. It never changes the game executable, the
 game data, saves or replays. It recognises Kane's Wrath 1.2 by its code, not by a file hash, so
 every 1.2 copy works (retail, The First Decade, Origin/EA App, Steam, with or without the 4 GB
 patch). On anything else it does nothing except pass Direct3D through, and its log says so.
 It works with mods that use the stock 1.2 executable (it loads from RetailExe\1.2 for all of them).
-Kane's Wrath 1.3 (the 2025 update in RetailExe\1.3) has a different code layout: the installer
-installs there with a note, but every improvement stays off on it.
+Kane's Wrath 1.3 (the 2025 update in RetailExe\1.3) has a different code layout, so it gets its
+own d3d9.dll with every improvement; the installer puts the right one into each folder it finds.
+In the 1.3 folder it also adds dinput8.dll, the start-up fix (see STEAM START-UP FIX below).
 
 THE IMPROVEMENTS (KWEngine.ini, section [Engine]; 1 = on, 0 = off)
   Enabled=1             Master switch. 0 turns every improvement below off (the profiler still
@@ -109,7 +111,7 @@ PLUGINS FOR MODDERS (KWEngine.ini, section [Plugins])
 Enabled=1 (the shipped setting) loads native plugin DLLs from RetailExe\1.2\KWEnginePlugins (no plugin is
 shipped; with no such folder nothing happens); ModPlugins=0 by default, 1 also loads them
 from the KWEnginePlugins folder of the mod you start. The plugin API is the TWEngine plugin API (SDK
-folder); a plugin sees exe_kind 2 on Kane's Wrath 1.2 (1 on Tiberium Wars 1.9). Plugins can add new
+folder); a plugin sees exe_kind 2 on Kane's Wrath 1.2 and 4 on 1.3 (1 and 3 on Tiberium Wars 1.9 and 1.10). Plugins can add new
 functions to the game's Lua scripting but never replace the game's own. A plugin that changes the
 simulation will desync online games unless every player has it. Only install plugins you trust.
 
@@ -117,6 +119,13 @@ PROFILER (KWEngine.ini, section [Profiler])
 Enabled=1: it records nothing until you press Scroll Lock (a chime), and stops
 by itself after 3 minutes or when you press Scroll Lock again. The report KWEngine_profile_<date>_<time>.txt
 appears beside cnc3ep1.dat.
+
+STEAM START-UP FIX (KWEngine.ini, section [Steam]; 1.3 only)
+In some countries the 2025 update closes at start-up with "Failed to fetch Steam App Name!", with or
+without KWEngine: the game asks the Steam store for its own name and gets no answer where the store
+does not sell it. AppNameRegionFix=1 (default) makes that one request ask for the US entry and
+changes nothing else; KWEngine_startup.log says when it did. 0 = off. If another mod already uses
+dinput8.dll, the installer keeps it as dinput8_chained.dll and the fix loads it.
 
 INSTALL / UNINSTALL
 Close the game. Run KWEngineSetup.exe and press I to install or U to uninstall
@@ -131,6 +140,8 @@ Close the game. Run KWEngineSetup.exe and press I to install or U to uninstall
 - Uninstall restores every file it replaced and checks each one byte for byte.
 
 KNOWN LIMITS
-- Every improvement is verified with automated tests on the Kane's Wrath executable's own code and
-  has been played in a live game. Please report crashes, missing or flickering particles, or any
+- Every improvement is verified with automated tests on the code of both Kane's Wrath executables
+  and has been played in a live game on 1.2. On 1.3 it loads and switches on, but I could not play a
+  battle there yet: on my PC every new 1.3 skirmish crashes as it starts, with or without KWEngine.
+  1.3 also cannot load saves made on 1.2. Please report crashes, missing or flickering particles, or any
   visual change.
