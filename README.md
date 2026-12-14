@@ -15,8 +15,7 @@ themselves off online, in LAN games and in replays. Everything else gives the ga
 
 - Kane's Wrath 1.2 from any store (retail, The First Decade, Origin and the EA app, Steam), with or without the 4 GB
   patch: everything. Most mods run on 1.2.
-- The 2025 update (1.3), the default on Steam and the EA app: everything. I haven't been able to play a battle on 1.3
-  with it yet, see below.
+- The 2025 update (1.3), the default on Steam and the EA app: everything.
 
 Steam keeps each version in its own folder (`RetailExe\1.2`, `RetailExe\1.3`). The installer finds both and puts the
 right `d3d9.dll` into each. Any other version installs too, but the speed-ups stay off on it (`KWEngine.log` says so).
@@ -31,14 +30,13 @@ I loaded the same saved battle (Bordertown Beatdown, me and 7 Brutal AIs all on 
 | Setup | fps | Simulation updates per second |
 |---|---|---|
 | 1.2 without KWEngine | 14.2 | 7.1 |
-| 1.2 with KWEngine 1.2.0 | 18.6 | 9.3 |
+| 1.2 with KWEngine | 18.6 | 9.3 |
+| 1.3 without KWEngine (26 minutes in) | 22.2 | 11.0 |
+| 1.3 with KWEngine (26 minutes in) | 25.1 | 12.6 |
 
-One run each on my one PC, in single player, so take it as my number and not a promise. Part of the gain comes from
-the two single-player AI switches. Small games and 1v1s gain much less.
-
-On 1.3 I have no numbers. It can't load a 1.2 save, and on my PC every new 1.3 skirmish crashes the moment it starts,
-with or without KWEngine, so I couldn't build a 1.3 save. KWEngine loads on 1.3, every improvement switches on and the
-menus work. If skirmishes run on your 1.3, I'd like to hear how it goes.
+One run each on my one PC, in single player, so take it as my number and not a promise. 1.3 can't load a 1.2 save,
+so it has its own, saved earlier in the battle; the gain is smaller there because the game wasn't crawling yet. Part
+of the gain comes from the two single-player AI switches. Small games and 1v1s gain much less.
 
 The full tables are in the Tiberium Wars repository's
 [`docs/BENCHMARKS.md`](https://github.com/VFacure/CNC3-TW_Engine_Improvements/blob/main/docs/BENCHMARKS.md).
@@ -67,6 +65,13 @@ the original game executable if it set the 4 GB flag. It never touches your save
 
 An existing `d3d9.dll`, such as the [Direct3D 12 package](https://github.com/VFacure/CNC3-KW_D3D12), is kept and
 loaded through KWEngine.
+
+### 1.3 crashes as soon as a skirmish starts
+
+That happens with or without KWEngine if your 1.3 configuration still loads an old mod. Open
+`CNC3EP1_english_1.3.SkuDef` in the game folder with Notepad and look for a line that isn't stock, such as
+`add-config Patch103\config.txt`. Delete it (keep the file otherwise as it is) and start the game again. Steam's
+"Verify integrity of game files" may also put the stock file back.
 
 ### "Failed to fetch Steam App Name!"
 

@@ -1,4 +1,4 @@
-KWEngine 1.2.0 - engine improvements for Command & Conquer 3: Kane's Wrath 1.2 and 1.3
+KWEngine 1.2.1 - engine improvements for Command & Conquer 3: Kane's Wrath 1.2 and 1.3
 ======================================================================================
 
 WHAT IT IS
@@ -137,11 +137,14 @@ Close the game. Run KWEngineSetup.exe and press I to install or U to uninstall
   for byte).
 - An existing d3d9.dll (another wrapper such as ReShade, or the separate KWD3D12 package) is kept and
   loaded through KWEngine; uninstall puts it back exactly.
+- An existing KWEngine.ini keeps your values; switches that are new in this version are added
+  with their defaults.
 - Uninstall restores every file it replaced and checks each one byte for byte.
 
 KNOWN LIMITS
 - Every improvement is verified with automated tests on the code of both Kane's Wrath executables
-  and has been played in a live game on 1.2. On 1.3 it loads and switches on, but I could not play a
-  battle there yet: on my PC every new 1.3 skirmish crashes as it starts, with or without KWEngine.
-  1.3 also cannot load saves made on 1.2. Please report crashes, missing or flickering particles, or any
+  and has been played in live games on 1.2 and 1.3. 1.3 cannot load saves made on 1.2.
+- If 1.3 crashes as soon as a skirmish starts, with or without KWEngine, your
+  CNC3EP1_english_1.3.SkuDef may still load an old mod (a line such as
+  add-config Patch103\config.txt). Delete that line, or let Steam verify the game files. Please report crashes, missing or flickering particles, or any
   visual change.
