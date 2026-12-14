@@ -61,6 +61,27 @@ THE IMPROVEMENTS (KWEngine.ini, section [Engine]; 1 = on, 0 = off)
                         game itself are untouched, so saves, replays and online games are not affected
                         (proven by tests on the game's own code). KWEngine.log gets one "ResearchClock:"
                         line the first time it shows such a clock.
+  BroadphasePairHash=1  The collision check keeps a table of every pair of objects that are close to
+                        each other. In a crowded late game that table is far too small for the number of
+                        pairs, and looking pairs up in it took about a tenth of the game's busy thread.
+                        This gives it more room. Same pairs, same collisions, same order (proven by tests
+                        on the game's own code). Risk: low.
+  AISpecialPowerThrottle=4
+                        SINGLE PLAYER ONLY. In big late games the computer players spend about a
+                        quarter of the game's time deciding whether to use their units' special
+                        powers, and every check searches the map around the unit. With 4 they check
+                        a quarter as often, so they use their powers a little less eagerly, up to a
+                        few seconds later. This changes how the AI plays, so it switches itself off
+                        in online and LAN games and when watching a replay. Values 1 to 16;
+                        1 restores the original behaviour.
+  AIBuffScanShare=15     SINGLE PLAYER ONLY. To decide where to cast an area buff, every unit of a computer
+                        player that has one searches around all of that player's units, and nearly always
+                        finds nothing. With this, when one unit finds nothing, the same player's other units
+                        with that buff take that answer for 15 game frames (one second) instead of searching
+                        again. Switches itself off online, in LAN games and in replays. 0 = off.
+  PartitionQueryFast=1  The computer players ask the map "what is the closest unit within this range" many
+                        times per second. This answers the same questions with less waiting on memory and
+                        a faster queue. Same answers (proven by tests against the game's own code).
   D3DThread=0           EXPERIMENTAL, OFF by default. Hands the game's Direct3D drawing commands to a
                         second thread so the game's busy thread does not wait for the graphics runtime
                         and driver. The picture is the same (pixel for pixel in tests) and the game's
@@ -70,8 +91,11 @@ THE IMPROVEMENTS (KWEngine.ini, section [Engine]; 1 = on, 0 = off)
                         per game tick instead of two, so the game itself runs faster while the frame
                         rate is lower; it never runs faster than normal speed. It acts only in
                         campaign and skirmish and switches itself off in LAN and online games.
-The switches set to 1 above do not change any simulation result, so saves, replays and online play
-are unaffected (players without KWEngine can play with players who have it).
+Every switch that is on by default gives the game's exact results, except AISpecialPowerThrottle and
+AIBuffScanShare. Those two change how the computer players play, so they only work in single player:
+they switch themselves off in LAN and online games and while you watch a replay. A replay you record
+with them on won't play back correctly (it stops early or goes its own way); set both to 0 before
+recording a game you want to keep as a replay. Online play with friends who don't have KWEngine works.
 
 CRASH REPORTS (KWEngine.ini, section [CrashReport]; on)
 When the game crashes, KWEngine writes KWEngine_crash_<date>_<time>_<id>.txt beside cnc3ep1.dat (what
