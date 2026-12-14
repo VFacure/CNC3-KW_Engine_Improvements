@@ -1,0 +1,38 @@
+21:45:45.161 KWEngine 1.1.1 loaded, main thread 26136
+21:45:45.253 exe sha256 file=14ce459e52366a176cc4b9f1e659089d19da22404060481b61a1cb35c00286ad canonical(LAA cleared)=42a95042f8be153cfe9594c21fc0fa7c9e44ff3221f59df0f3b49565e7f7e23a kind=2
+21:45:45.253 improvements: Enabled=0 FastRenderLock=off ParticleBucketScan=off PartitionPrefetch=off FastBitFlags=off FastConditionEvents=off UpdatePrefetch=off RenderOncePerTick=off BroadphasePairHash=off PartitionQueryFast=off D3DThread=0 OrderIssueGuard=off ResearchClock=off Rel
+21:45:45.253 CrashReport: on (installed at DLL load; game filter 00406E26, import slots hooked 2, minidump on)
+21:45:45.253 CrashReport: out-of-memory report on
+21:45:45.274 plugin: BypassGlobalConquest 1.0.1: KWEngine 1.1.1, exe kind 2
+21:45:45.274 plugin: patched 4 bytes at 00a33724
+21:45:45.274 plugin: patched 4 bytes at 00adb3d4
+21:45:45.305 plugin: hooked 00973c41
+21:45:45.334 logic-tick hook installed
+21:45:45.334 plugin: BypassGlobalConquest: installed (GlobalConquest=1, Skirmish=0)
+21:45:45.334 plugin BypassGlobalConquest.dll: loaded
+21:45:45.334 plugins: 1 loaded
+21:45:45.336 FileIO counters: 7 import slots hooked (already, with CrashReport)
+21:45:45.336 profiler: armed (main thread 26136, text 00401000-00a0ad3d, interval 1 ms); press the hotkey to start/stop a capture
+21:45:45.363 Direct3DCreate9(32) -> 02F3F060
+21:45:45.392 hook IDirect3D9::CreateDevice at 72CA0070: MH_OK
+21:45:46.846 CreateDevice adapter=0 type=1 flags=0x00000050 (HWVP ) -> 0x00000000; 2560x1080 fmt=21 count=2 msaa=1/0 swap=1 windowed=0 depth=1/75 refresh=0 interval=0x0
+21:45:46.879 hook IDirect3DDevice9::Present at 72D402A0: MH_OK
+21:45:46.911 hook IDirect3DSwapChain9::Present at 72CA3E50: MH_OK
+21:45:53.856 spgate: single-player gate armed (game mode, recorder mode)
+21:45:53.856 spgate: non-exact features OFF (game mode 9, recorder mode 2)
+21:46:23.451 spgate: non-exact features ON: single-player game (game mode 2, recorder mode 2)
+21:46:48.620 profiler: capture started
+21:47:18.666 profiler: report written (15954 samples, final=0)
+21:47:48.673 profiler: report written (31887 samples, final=0)
+21:48:18.669 profiler: report written (47844 samples, final=0)
+21:48:48.679 profiler: report written (63858 samples, final=0)
+21:49:18.671 profiler: report written (79712 samples, final=0)
+21:49:48.671 profiler: report written (95704 samples, final=0)
+21:50:18.674 profiler: report written (111682 samples, final=0)
+21:50:48.677 profiler: report written (127599 samples, final=0)
+21:51:18.676 profiler: report written (143562 samples, final=0)
+21:51:48.683 profiler: report written (159458 samples, final=0)
+21:52:18.680 profiler: report written (175261 samples, final=0)
+21:52:48.669 profiler: report written (191071 samples, final=1)
+21:53:03.719 plugin: BypassGlobalConquest: pause menu: game mode 2, battle kind 2 -> VICTORY mode switched off in the ini
+21:53:14.406 spgate: non-exact features OFF (game mode 9, recorder mode 2)

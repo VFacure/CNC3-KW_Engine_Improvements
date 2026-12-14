@@ -1,0 +1,59 @@
+21:53:56.622 KWEngine 1.1.1 loaded, main thread 22040
+21:53:56.716 exe sha256 file=14ce459e52366a176cc4b9f1e659089d19da22404060481b61a1cb35c00286ad canonical(LAA cleared)=42a95042f8be153cfe9594c21fc0fa7c9e44ff3221f59df0f3b49565e7f7e23a kind=2
+21:53:56.716 FastRenderLock: installed (carried depth 1 from thread 22040)
+21:53:56.716 ParticleBucketScan: installed
+21:53:56.716 PartitionPrefetch: installed
+21:53:56.717 FastBitFlags: installed (6 functions)
+21:53:56.717 FastConditionEvents: installed
+21:53:56.717 UpdatePrefetch: installed
+21:53:56.717 BroadphasePairHash: installed (262144 buckets per table instead of 11131)
+21:53:56.717 PartitionQueryFast: installed
+21:53:56.717 OrderIssueGuard: installed
+21:53:56.718 ResearchClock: installed
+21:53:56.718 AISpecialPowerThrottle: installed, factor 4 (single player only)
+21:53:56.718 AIBuffScanShare: installed, 15 frames (single player only)
+21:53:56.718 improvements: Enabled=1 FastRenderLock=on ParticleBucketScan=on PartitionPrefetch=on FastBitFlags=on FastConditionEvents=on UpdatePrefetch=on RenderOncePerTick=off BroadphasePairHash=on PartitionQueryFast=on D3DThread=0 OrderIssueGuard=on ResearchClock=on RelationCache
+21:53:56.718 CrashReport: on (installed at DLL load; game filter 00406E26, import slots hooked 2, minidump on)
+21:53:56.718 CrashReport: out-of-memory report on
+21:53:56.719 plugin: BypassGlobalConquest 1.0.1: KWEngine 1.1.1, exe kind 2
+21:53:56.719 plugin: patched 4 bytes at 00a33724
+21:53:56.719 plugin: patched 4 bytes at 00adb3d4
+21:53:56.749 plugin: hooked 00973c41
+21:53:56.778 logic-tick hook installed
+21:53:56.778 plugin: BypassGlobalConquest: installed (GlobalConquest=1, Skirmish=0)
+21:53:56.778 plugin BypassGlobalConquest.dll: loaded
+21:53:56.778 plugins: 1 loaded
+21:53:56.778 FileIO counters: 7 import slots hooked (already, with CrashReport)
+21:53:56.778 profiler: armed (main thread 22040, text 00401000-00a0ad3d, interval 1 ms); press the hotkey to start/stop a capture
+21:53:56.808 Direct3DCreate9(32) -> 02F90460
+21:53:56.839 hook IDirect3D9::CreateDevice at 73370070: MH_OK
+21:53:58.244 CreateDevice adapter=0 type=1 flags=0x00000050 (HWVP ) -> 0x00000000; 2560x1080 fmt=21 count=2 msaa=1/0 swap=1 windowed=0 depth=1/75 refresh=0 interval=0x0
+21:53:58.279 hook IDirect3DDevice9::Present at 734102A0: MH_OK
+21:53:58.309 hook IDirect3DSwapChain9::Present at 73373E50: MH_OK
+21:54:04.863 spgate: single-player gate armed (game mode, recorder mode)
+21:54:04.863 spgate: non-exact features OFF (game mode 9, recorder mode 2)
+21:54:35.558 spgate: non-exact features ON: single-player game (game mode 2, recorder mode 2)
+21:54:42.917 AISpecialPowerThrottle: 1 evaluations delayed (0 passed through)
+21:54:43.143 AIBuffScanShare: 1 scans shared, 2 run
+21:54:49.493 AISpecialPowerThrottle: 1024 evaluations delayed (0 passed through)
+21:54:56.465 AISpecialPowerThrottle: 2048 evaluations delayed (0 passed through)
+21:54:58.540 profiler: capture started
+21:55:16.883 AISpecialPowerThrottle: 4096 evaluations delayed (0 passed through)
+21:55:28.585 profiler: report written (15774 samples, final=0)
+21:55:52.197 AISpecialPowerThrottle: 8192 evaluations delayed (0 passed through)
+21:55:58.588 profiler: report written (31303 samples, final=0)
+21:56:28.591 profiler: report written (46771 samples, final=0)
+21:56:56.642 AISpecialPowerThrottle: 16384 evaluations delayed (0 passed through)
+21:56:58.588 profiler: report written (62361 samples, final=0)
+21:57:28.588 profiler: report written (77931 samples, final=0)
+21:57:58.590 profiler: report written (93540 samples, final=0)
+21:58:28.592 profiler: report written (109261 samples, final=0)
+21:58:58.612 profiler: report written (124963 samples, final=0)
+21:59:10.530 AISpecialPowerThrottle: 32768 evaluations delayed (0 passed through)
+21:59:28.593 profiler: report written (140737 samples, final=0)
+21:59:58.596 profiler: report written (156475 samples, final=0)
+22:00:28.600 profiler: report written (172214 samples, final=0)
+22:00:58.591 profiler: report written (188010 samples, final=1)
+22:01:10.360 AIBuffScanShare: 1024 scans shared, 157 run
+22:01:13.629 plugin: BypassGlobalConquest: pause menu: game mode 2, battle kind 2 -> VICTORY mode switched off in the ini
+22:01:24.565 spgate: non-exact features OFF (game mode 9, recorder mode 2)
