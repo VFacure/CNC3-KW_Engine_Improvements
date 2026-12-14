@@ -163,7 +163,6 @@ throw-away copies of a game folder.
 | `tools/gen_sites.py` | Writes the four `sites_*.h` headers of the shared source (TW 1.9, TW 1.10, KW 1.2, KW 1.3) from the address tables and the game files. |
 | `docs/KW_SITES.md` | The Kane's Wrath 1.2 and 1.3 site maps and the differences from Tiberium Wars found while porting. |
 | `docs/NEUTRALITY_KW.md` | Why each switch changes no result on Kane's Wrath, and which test proves it. |
-| `docs/DECISIONS.md` | Decisions specific to the Kane's Wrath edition. |
 | `kits/release/KWEngine.ini`, `README-KWEngine.txt` | What the player package installs and reads. |
 
 No game files are stored here.
